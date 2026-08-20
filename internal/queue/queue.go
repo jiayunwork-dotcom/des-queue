@@ -52,7 +52,7 @@ func (f *FIFO) Enqueue(c Customer) error {
 // Dequeue 出队。
 func (f *FIFO) Dequeue() (Customer, error) {
 	if len(f.buf) == 0 {
-		return Customer{}, nil
+		return Customer{}, ErrEmpty
 	}
 	c := f.buf[0]
 	f.buf = f.buf[1:]
