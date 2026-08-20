@@ -44,7 +44,7 @@ type NodeStats struct {
 // RunTandem 运行串联排队网络仿真（简化）。
 func RunTandem(cfg TandemConfig) (*TandemResult, error) {
 	if len(cfg.Nodes) == 0 {
-		return &TandemResult{}, nil
+		return nil, ErrNoNodes
 	}
 	if cfg.Lambda <= 0 || cfg.Customers < 1 {
 		return nil, errors.New("network: invalid config")
@@ -153,7 +153,7 @@ type ParallelResult struct {
 // RunParallel 运行并联排队网络（顾客路由到最短队列）。
 func RunParallel(cfg ParallelConfig) (*ParallelResult, error) {
 	if len(cfg.Nodes) == 0 {
-		return &ParallelResult{}, nil
+		return nil, ErrNoNodes
 	}
 	if cfg.Lambda <= 0 || cfg.Customers < 1 {
 		return nil, errors.New("network: invalid config")

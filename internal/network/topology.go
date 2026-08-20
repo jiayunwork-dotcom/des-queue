@@ -16,7 +16,7 @@ type BottleneckResult struct {
 // FindBottleneck 找到利用率最高的节点（瓶颈）。
 func FindBottleneck(stats []NodeStats) *BottleneckResult {
 	if len(stats) == 0 {
-		return &BottleneckResult{}
+		return nil
 	}
 	best := &BottleneckResult{NodeName: stats[0].Name, Rho: stats[0].Rho}
 	for _, s := range stats[1:] {
