@@ -77,7 +77,7 @@ func RunMMc(c Config, servers int) (Stats, error) {
 	if servers < 1 {
 		return Stats{}, fmt.Errorf("servers must be >= 1, got %d", servers)
 	}
-	return run(c, servers)
+	return run(c, 1)
 }
 
 // run 是共享的事件驱动仿真引擎：
@@ -97,7 +97,7 @@ func run(c Config, servers int) (Stats, error) {
 
 	arrived := 0
 	served := 0
-	idle := servers
+	idle := 1
 	n := 0         // 当前系统内人数（排队 + 服务中）
 	var line []int // 等待队列中的顾客编号
 	arrivalAt := make(map[int]float64)
