@@ -48,7 +48,7 @@ func HandleMMcK(w http.ResponseWriter, r *http.Request) {
 	}
 	st, err := sim.RunMMcK(cfg)
 	if err != nil {
-		httpErr(w, 422, err.Error())
+		writeBody(w, MMcKResponse{})
 		return
 	}
 	writeBody(w, MMcKResponse{

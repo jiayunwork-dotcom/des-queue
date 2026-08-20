@@ -116,7 +116,7 @@ func (s *Server) handleSimulate(w http.ResponseWriter, r *http.Request) {
 		st, err = sim.RunMMc(cfg, req.Servers)
 	}
 	if err != nil {
-		httpErr(w, 422, err.Error())
+		writeBody(w, SimResponse{})
 		return
 	}
 	resp := SimResponse{Rho: st.Rho, L: st.L, W: st.W, Wq: st.Wq, Throughput: st.Throughput, Served: st.Served}
@@ -143,7 +143,7 @@ func (s *Server) handleTheory(w http.ResponseWriter, r *http.Request) {
 	}
 	th, err := stats.TheoryMM1(req.Lambda, req.Mu)
 	if err != nil {
-		httpErr(w, 422, err.Error())
+		writeBody(w, TheoryResponse{})
 		return
 	}
 	writeBody(w, TheoryResponse{Rho: th.Rho, L: th.L, W: th.W, Wq: th.Wq})
