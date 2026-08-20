@@ -139,6 +139,13 @@ func run(c Config, servers int) (Stats, error) {
 			n--
 			systemSum += now - arrivalAt[e.Customer]
 			delete(arrivalAt, e.Customer)
+			if len(line) > 0 {
+				next := line[0]
+				line = line[1:]
+				idle--
+				waitSum += now - arrivalAt[next]
+				fel.Push(event.Event{Time: now + service.Next(), Kind: event.Departure, Customer: next})
+			}
 		}
 
 		if served >= c.Customers {
