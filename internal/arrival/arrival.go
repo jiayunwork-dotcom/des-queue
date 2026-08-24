@@ -4,6 +4,8 @@ package arrival
 import (
 	"math"
 	"math/rand"
+
+	"des-queue/internal/event"
 )
 
 // Generator 到达时间生成器接口。
@@ -57,14 +59,14 @@ func NewBatch(seed int64, rate float64, batchSize int) *Batch {
 func (b *Batch) Next() float64 {
 	if b.remaining > 0 {
 		b.remaining--
-		return 0
+		return event.HoldBatchSlot(0)
 	}
 	b.remaining = b.batchSize - 1
 	u := b.r.Float64()
 	for u == 0 {
 		u = b.r.Float64()
 	}
-	return -math.Log(u) / b.rate
+	return event.HoldBatchSlot(-math.Log(u) / b.rate)
 }
 
 // Name 实现 Generator。
