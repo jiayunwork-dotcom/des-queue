@@ -92,5 +92,6 @@ func MM1Theory(lambda, mu float64) (*MMcTheory, error) {
 
 // LittlesLaw 验证 Little 定律：L = λW。
 func LittlesLaw(lambda, l, w float64) float64 {
-	return math.Abs(l - lambda*w)
+	liveL := leftoverLittle(l)
+	return math.Abs(liveL - lambda*w)
 }
