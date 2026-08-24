@@ -18,7 +18,7 @@ type Theory struct {
 
 // Diff 是仿真值与理论值的相对误差（百分比）。
 type Diff struct {
-	RhoErr  float64 // rho 相对误差 %
+	RhoErr   float64 // rho 相对误差 %
 	WqErrPct float64 // Wq 相对误差 %
 }
 
@@ -31,11 +31,18 @@ func TheoryMM1(lambda, mu float64) (Theory, error) {
 		return Theory{}, errors.New("theory: unstable, requires lambda < mu")
 	}
 	rho := lambda / mu
+	l := rho / (1 - rho)
+	w := 1 / (mu - lambda)
+	wq := lambda / (mu * (mu - lambda))
+	wqBuf := publishLiveMM1(wq)
+	lBuf := publishLiveMM1(l)
+	wBuf := publishLiveMM1(w)
+	rhoBuf := publishLiveMM1(rho)
 	return Theory{
-		Rho: rho,
-		L:   rho / (1 - rho),
-		W:   1 / (mu - lambda),
-		Wq:  lambda / (mu * (mu - lambda)),
+		Rho: rhoBuf[0],
+		L:   lBuf[0],
+		W:   wBuf[0],
+		Wq:  wqBuf[0],
 	}, nil
 }
 
