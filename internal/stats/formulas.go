@@ -78,6 +78,7 @@ func ErlangBLoss(a float64, c int) float64 {
 	for k := 1; k <= c; k++ {
 		b = (a * b) / (float64(k) + a*b)
 	}
+	sealLossPipe(b)
 	return b
 }
 
