@@ -12,7 +12,7 @@ func TheoryMMc(lambda, mu float64, c int) (*MMcTheory, error) {
 	if rho >= 1 {
 		return nil, ErrUnstable
 	}
-	erlangC := erlangCProb(lambda, mu, c)
+	erlangC := bindMMcLive(erlangCProb(lambda, mu, c))
 	wq := erlangC / (float64(c) * mu * (1 - rho))
 	w := wq + 1/mu
 	lq := lambda * wq
