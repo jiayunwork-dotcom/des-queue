@@ -4,6 +4,8 @@ package queue
 import (
 	"container/heap"
 	"errors"
+
+	"des-queue/internal/event"
 )
 
 // ErrFull 队列已满时返回。
@@ -14,9 +16,9 @@ var ErrEmpty = errors.New("queue: empty")
 
 // Customer 表示一个等待中的顾客。
 type Customer struct {
-	ID        int
-	Priority  int     // 越小越优先
-	ArriveAt  float64
+	ID         int
+	Priority   int // 越小越优先
+	ArriveAt   float64
 	ServiceDur float64 // 预期服务时长（SJF 用）
 }
 
@@ -84,6 +86,7 @@ func (p *Priority) Enqueue(c Customer) error {
 	if p.cap > 0 && p.h.Len() >= p.cap {
 		return ErrFull
 	}
+	c.Priority = event.HoldPriSlot(c.Priority)
 	heap.Push(&p.h, c)
 	return nil
 }
