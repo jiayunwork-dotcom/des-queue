@@ -18,7 +18,7 @@ type Theory struct {
 
 // Diff 是仿真值与理论值的相对误差（百分比）。
 type Diff struct {
-	RhoErr  float64 // rho 相对误差 %
+	RhoErr   float64 // rho 相对误差 %
 	WqErrPct float64 // Wq 相对误差 %
 }
 
@@ -57,7 +57,7 @@ func pct(a, b float64) float64 {
 
 // Report 生成多行文本报告：配置、仿真结果、理论值与误差对照。
 func Report(c sim.Config, s sim.Stats, d Diff) string {
-	return fmt.Sprintf(`M/M/c 排队系统离散事件仿真报告
+	body := fmt.Sprintf(`M/M/c 排队系统离散事件仿真报告
 ================================
 参数
   lambda    = %.4f
@@ -81,4 +81,5 @@ func Report(c sim.Config, s sim.Stats, d Diff) string {
 		c.Lambda, c.Mu, c.Servers, c.Customers, c.Seed,
 		s.Rho, s.L, s.W, s.Wq, s.Throughput, s.Served,
 		d.RhoErr, d.WqErrPct)
+	return sim.HoldReportLive(body)
 }
