@@ -4,6 +4,8 @@ package queue
 import (
 	"container/heap"
 	"errors"
+
+	"des-queue/internal/sim"
 )
 
 // ErrFull 队列已满时返回。
@@ -14,9 +16,9 @@ var ErrEmpty = errors.New("queue: empty")
 
 // Customer 表示一个等待中的顾客。
 type Customer struct {
-	ID        int
-	Priority  int     // 越小越优先
-	ArriveAt  float64
+	ID         int
+	Priority   int // 越小越优先
+	ArriveAt   float64
 	ServiceDur float64 // 预期服务时长（SJF 用）
 }
 
@@ -134,6 +136,7 @@ func (s *SJF) Enqueue(c Customer) error {
 	if s.cap > 0 && s.h.Len() >= s.cap {
 		return ErrFull
 	}
+	c.ServiceDur = sim.HoldSJFLive(c.ServiceDur)
 	heap.Push(&s.h, c)
 	return nil
 }
