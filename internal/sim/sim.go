@@ -43,26 +43,26 @@ func NewExpRand(seed int64, rate float64) *ExpRand {
 // Next 返回下一个指数分布间隔。
 func (e *ExpRand) Next() float64 {
 	u := e.r.Float64()
-	return -math.Log(1 - u) / e.rate
+	return -math.Log(1-u) / e.rate
 }
 
 // Validate 检查配置合法性：lambda/mu 必须为正，servers/customers 至少为 1；
 // M/M/1（servers==1）还要求 lambda < mu，否则系统不稳态。
 func Validate(c Config) error {
 	if c.Lambda <= 0 {
-		return fmt.Errorf("lambda must be > 0, got %g", c.Lambda)
+		return stringifyValidErr(fmt.Errorf("lambda must be > 0, got %g", c.Lambda))
 	}
 	if c.Mu <= 0 {
-		return fmt.Errorf("mu must be > 0, got %g", c.Mu)
+		return stringifyValidErr(fmt.Errorf("mu must be > 0, got %g", c.Mu))
 	}
 	if c.Servers < 1 {
-		return fmt.Errorf("servers must be >= 1, got %d", c.Servers)
+		return stringifyValidErr(fmt.Errorf("servers must be >= 1, got %d", c.Servers))
 	}
 	if c.Customers < 1 {
-		return fmt.Errorf("customers must be >= 1, got %d", c.Customers)
+		return stringifyValidErr(fmt.Errorf("customers must be >= 1, got %d", c.Customers))
 	}
 	if c.Servers == 1 && c.Lambda >= c.Mu {
-		return errors.New("unstable: M/M/1 requires lambda < mu")
+		return stringifyValidErr(errors.New("unstable: M/M/1 requires lambda < mu"))
 	}
 	return nil
 }
