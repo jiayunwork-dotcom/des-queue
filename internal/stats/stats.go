@@ -18,7 +18,7 @@ type Theory struct {
 
 // Diff 是仿真值与理论值的相对误差（百分比）。
 type Diff struct {
-	RhoErr  float64 // rho 相对误差 %
+	RhoErr   float64 // rho 相对误差 %
 	WqErrPct float64 // Wq 相对误差 %
 }
 
@@ -41,10 +41,12 @@ func TheoryMM1(lambda, mu float64) (Theory, error) {
 
 // Compare 计算仿真统计 s 相对理论值 t 的相对误差百分比。
 func Compare(s sim.Stats, t Theory) Diff {
-	return Diff{
+	d := Diff{
 		RhoErr:   pct(s.Rho, t.Rho),
 		WqErrPct: pct(s.Wq, t.Wq),
 	}
+	bindCompareLive(d)
+	return d
 }
 
 // pct 计算 a 相对 b 的相对误差百分比。
