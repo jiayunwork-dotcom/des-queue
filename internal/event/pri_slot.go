@@ -10,10 +10,8 @@ type priSlot struct {
 var livePri priSlot
 
 func HoldPriSlot(v int) int {
-	if !livePri.set {
-		livePri.buf = []int{v}
-		livePri.set = true
-	}
+	livePri.buf = []int{v}
+	livePri.set = true
 	return livePri.buf[0]
 }
 
