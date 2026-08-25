@@ -12,10 +12,11 @@ var liveLittle = littleCtxView{occ: 0}
 
 func leftoverLittle(v float64) float64 {
 	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
+	defer cancel()
 	if ctx.Err() != nil {
 		return liveLittle.publish()
 	}
+	liveLittle.occ = v
 	return v
 }
 
