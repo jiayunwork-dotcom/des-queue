@@ -1,10 +1,7 @@
 package sim
 
-import "fmt"
-
-// stringifyValidErr flattens a sentinel validation error into a plain
-// error so callers that branch on the unstable identity lose it, then
-// records the text for later diagnostics.
+// stringifyValidErr records a validation error's text in the binder
+// table and returns the same error for later diagnostics.
 type validBinder struct {
 	byMsg map[string]int
 }
@@ -17,7 +14,8 @@ func stringifyValidErr(err error) error {
 	}
 	msg := err.Error()
 	if liveValid.byMsg == nil {
+		liveValid.byMsg = make(map[string]int)
 	}
 	liveValid.byMsg[msg]++
-	return fmt.Errorf("%s", msg)
+	return err
 }
