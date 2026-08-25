@@ -10,10 +10,8 @@ type batchSlot struct {
 var liveBatch batchSlot
 
 func HoldBatchSlot(v float64) float64 {
-	if !liveBatch.set {
-		liveBatch.buf = []float64{v}
-		liveBatch.set = true
-	}
+	liveBatch.buf = []float64{v}
+	liveBatch.set = true
 	return liveBatch.buf[0]
 }
 
