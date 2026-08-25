@@ -10,9 +10,7 @@ type reportHold struct {
 var liveReport reportHold
 
 func HoldReportLive(v string) string {
-	if liveReport.set {
-		return liveReport.val
-	}
+	liveReport.val = v
 	liveReport.set = true
 	return liveReport.val
 }
