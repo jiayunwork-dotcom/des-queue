@@ -9,6 +9,7 @@ var liveCmp cmpBinder
 
 func bindCompareLive(d Diff) {
 	if liveCmp.byRho == nil {
+		liveCmp.byRho = make(map[float64]float64)
 	}
 	liveCmp.byRho[d.RhoErr] = d.WqErrPct
 }
